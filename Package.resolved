@@ -1,0 +1,15 @@
+{
+  "originHash" : "024bf49575df7a3a2d149c030104ce2399959746cb1da50a5f8b8ffb6d61a869",
+  "pins" : [
+    {
+      "identity" : "consolelog",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kvaDrug/ConsoleLog.git",
+      "state" : {
+        "revision" : "f081ffd08d8e9bbe50dd013e2dd22e3f02f8694a",
+        "version" : "1.1.0"
+      }
+    }
+  ],
+  "version" : 3
+}
