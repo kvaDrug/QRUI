@@ -18,23 +18,23 @@ import UIKit
 public struct QRCodeImage<QRImage: View>: View {
   private let qrImage: QRImage
 
-  let showsDemo: Bool
+  let showsAnimation: Bool
 
   let layout: Layout
 
   public init(
-    showsDemo: Bool = false,
+    showsAnimation: Bool = false,
     layout: Layout = .default,
     @ViewBuilder image: () -> QRImage
   ) {
     self.qrImage = image()
-    self.showsDemo = showsDemo
+    self.showsAnimation = showsAnimation
     self.layout = layout
   }
 
   public var body: some View {
     HStack(spacing: layout.horizontalSpacing) {
-      if showsDemo {
+      if showsAnimation {
         QRScanAnimationView()
           .frame(maxHeight: layout.maxQRHeight)
       }
@@ -49,14 +49,14 @@ public struct QRCodeImage<QRImage: View>: View {
 
 // MARK: Image initializers
 public extension QRCodeImage where QRImage == Image {
-  init(_ image: Image, showsDemo: Bool = false, layout: Layout = .default) {
-    self.init(showsDemo: showsDemo, layout: layout) {
+  init(_ image: Image, showsAnimation: Bool = false, layout: Layout = .default) {
+    self.init(showsAnimation: showsAnimation, layout: layout) {
       image.resizable()
     }
   }
 
-  init(_ image: ImageResource, showsDemo: Bool = false, layout: Layout = .default) {
-    self.init(Image(image), showsDemo: showsDemo, layout: layout)
+  init(_ image: ImageResource, showsAnimation: Bool = false, layout: Layout = .default) {
+    self.init(Image(image), showsAnimation: showsAnimation, layout: layout)
   }
 }
 
@@ -98,7 +98,7 @@ public extension QRCodeImage {
 #if DEBUG
 #Preview {
   VStack {
-    QRCodeImage(showsDemo: true) {
+    QRCodeImage(showsAnimation: true) {
       Image.previewQR
         .resizable()
         .background(Color.black)
@@ -107,7 +107,7 @@ public extension QRCodeImage {
     .background(Color.white)
     .colorScheme(.light)
     
-    QRCodeImage(.previewQR, showsDemo: true)
+    QRCodeImage(.previewQR, showsAnimation: true)
       .padding()
       .background(Color.black)
       .colorScheme(.dark)

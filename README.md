@@ -46,7 +46,7 @@ struct PairingView: View {
         .font(.headline)
 
       // From an asset-catalog image (ImageResource) with the scan animation
-      QRCodeImage(.pairingQR, showsDemo: true)
+      QRCodeImage(.pairingQR, showsAnimation: true)
     }
     .padding()
   }
