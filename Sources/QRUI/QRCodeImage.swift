@@ -16,12 +16,15 @@ import UIKit
 ///
 /// - Note: The QR code must be provided externally, there's no built in QR generator.
 public struct QRCodeImage<QRImage: View>: View {
+  /// QR code image, which might be a View for flexibility.
   private let qrImage: QRImage
 
+  /// If `true`, shows an animation demonstrating an iPhone that scans a QR code.
   let showsAnimation: Bool
 
   let layout: Layout
 
+  /// Initialize with an arbitrary view in place of QR.
   public init(
     showsAnimation: Bool = false,
     layout: Layout = .default,
@@ -49,12 +52,18 @@ public struct QRCodeImage<QRImage: View>: View {
 
 // MARK: Image initializers
 public extension QRCodeImage where QRImage == Image {
+  /// Initialize with QR-code Image.
+  ///
+  /// - Note: Dark QR on light background is recommended, however Apple devices are able of scanning inverted colors.
   init(_ image: Image, showsAnimation: Bool = false, layout: Layout = .default) {
     self.init(showsAnimation: showsAnimation, layout: layout) {
       image.resizable()
     }
   }
 
+  /// Initialize with QR-code resource from an Asset Catalog.
+  ///
+  /// - Note: Dark QR on light background is recommended, however Apple devices are able of scanning inverted colors.
   init(_ image: ImageResource, showsAnimation: Bool = false, layout: Layout = .default) {
     self.init(Image(image), showsAnimation: showsAnimation, layout: layout)
   }
@@ -62,6 +71,7 @@ public extension QRCodeImage where QRImage == Image {
 
 // MARK: Configuration
 public extension QRCodeImage {
+  /// Customizable layout properties.
   struct Layout {
     @MainActor
     public static var `default`: Layout {
@@ -79,7 +89,9 @@ public extension QRCodeImage {
     }
 
     public var horizontalSpacing: CGFloat
+    
     public var maxImageHeight: CGFloat
+    
     public var maxQRHeight: CGFloat
 
     public init(
