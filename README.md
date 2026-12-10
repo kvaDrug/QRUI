@@ -52,3 +52,8 @@ struct PairingView: View {
   }
 }
 ```
+
+## License
+
+MIT. See [LICENSE](LICENSE) for details.
+
