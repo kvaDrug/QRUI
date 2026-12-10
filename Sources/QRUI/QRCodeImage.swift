@@ -8,6 +8,13 @@
 import SwiftUI
 import UIKit
 
+/// Shows a QR code to the user, with optional engaging animation which increases conversions.
+///
+/// - Specify ImageResource, Image or View for QR code.
+/// - Supports `.foregroundStyle()`, layout direction and color scheme.
+/// - Provides default `Layout` suited for the platform, which might be customized.
+///
+/// - Note: The QR code must be provided externally, there's no built in QR generator.
 public struct QRCodeImage<QRImage: View>: View {
   private let qrImage: QRImage
 
